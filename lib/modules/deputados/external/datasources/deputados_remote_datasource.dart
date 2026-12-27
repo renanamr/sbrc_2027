@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter_modular/flutter_modular.dart';
 
 import '../../../../services/cache/cache_manager_service.dart';
@@ -11,24 +12,33 @@ class DeputadosRemoteDataSource implements IDeputadosDataSource {
   DeputadosRemoteDataSource();
 
   @override
-  Future<List<DeputadoModel>> listar({bool forceRefresh = false}) async {
+  Future<DeputadosDataResponse> listar({bool forceRefresh = false}) async {
     final CacheManagerService cacheManagerService =
         Modular.get<CacheManagerService>();
     final responseData = await cacheManagerService.getJson(
       '$_baseUrl/deputados',
       forceRefresh: forceRefresh,
     );
+
+    final jsonStr = jsonEncode(responseData);
+    final sizeBytes = utf8.encode(jsonStr).length;
+
     final Map<String, dynamic> dataMap = responseData is Map<String, dynamic>
         ? responseData
         : Map<String, dynamic>.from(responseData as Map);
 
     final dados = dataMap['dados'] as List;
 
-    return dados
+    final deputados = dados
         .map<DeputadoModel>(
           (item) => DeputadoModel.fromMap(item as Map<String, dynamic>),
         )
         .toList();
+
+    return DeputadosDataResponse(
+      deputados: deputados,
+      payloadSizeBytes: sizeBytes,
+    );
   }
 
   @override

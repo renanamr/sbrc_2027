@@ -16,7 +16,7 @@ class DeputadosBloc {
     _carregarSubject
         .switchMap(
           (_) => Stream.fromFuture(
-            listarDeputados(),
+            listarDeputados().then((res) => res.deputados),
           ),
         )
         .listen(
@@ -79,7 +79,7 @@ class DeputadosBloc {
     required bool isApiTest,
     required int quantidade,
   }) async {
-    final List<int> times = [];
+    final List<BenchmarkItemResult> items = [];
 
     for (int i = 1; i <= quantidade; i++) {
       _benchmarkProgressSubject.add(
@@ -90,17 +90,24 @@ class DeputadosBloc {
         ),
       );
 
-      // Permite que o pipeline de renderização do Flutter desenhe o progresso na tela
       await Future.delayed(const Duration(milliseconds: 16));
 
       final stopwatch = Stopwatch()..start();
-      final list = await listarDeputados(forceRefresh: isApiTest);
+      final fetchResult = await listarDeputados(forceRefresh: isApiTest);
       stopwatch.stop();
 
-      times.add(stopwatch.elapsedMilliseconds);
+      final us = stopwatch.elapsedMicroseconds;
 
-      if (list.isNotEmpty) {
-        _deputadosSubject.add(list);
+      items.add(
+        BenchmarkItemResult(
+          index: i,
+          timeInUs: us,
+          payloadSizeBytes: fetchResult.payloadSizeBytes,
+        ),
+      );
+
+      if (fetchResult.deputados.isNotEmpty) {
+        _deputadosSubject.add(fetchResult.deputados);
       }
     }
 
@@ -111,7 +118,7 @@ class DeputadosBloc {
           cacheManagerService.selectedStrategy ?? CacheStrategyType.dioCacheInterceptor,
       isApiTest: isApiTest,
       totalRequests: quantidade,
-      timesInMs: times,
+      items: items,
     );
 
     _benchmarkResultSubject.add(result);

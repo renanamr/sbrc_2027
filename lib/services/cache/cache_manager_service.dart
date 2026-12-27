@@ -25,9 +25,8 @@ class CacheManagerService {
   List<ICacheClient> get availableClients => _clients.values.toList();
 
   /// Seleciona a estratégia de cache desejada.
-  /// Ao selecionar, apaga TODO o cache de TODAS as estruturas para evitar contaminação.
   Future<void> selectStrategy(CacheStrategyType strategy) async {
-    // 1. Apaga todo o cache de todas as 3 bibliotecas
+    // 1. Apaga o cache de todas as 3 bibliotecas
     await clearAllCaches();
 
     // 2. Define e inicializa a nova estratégia ativa

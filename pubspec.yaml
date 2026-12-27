@@ -35,6 +35,8 @@ dependencies:
   dio_cache_interceptor: ^3.5.0
   flutter_cache_manager: ^3.3.2
   cryptography: ^2.7.0
+  pdf: ^3.10.8
+  printing: ^5.13.0
 
   flutter_secure_http_cache:
     path: ../../StudioProjects/flutter_secure_http_cache

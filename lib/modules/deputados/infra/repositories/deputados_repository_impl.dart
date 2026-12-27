@@ -1,4 +1,3 @@
-import '../../domain/entities/deputado.dart';
 import '../../domain/entities/deputado_details.dart';
 import '../../domain/repositories/interface_deputados_repository.dart';
 import '../datasources/interface_deputados_datasource.dart';
@@ -11,8 +10,12 @@ class DeputadosRepositoryImpl implements IDeputadosRepository {
   });
 
   @override
-  Future<List<Deputado>> getDeputados({bool forceRefresh = false}) async {
-    return await remoteDataSource.listar(forceRefresh: forceRefresh);
+  Future<DeputadosFetchResult> getDeputados({bool forceRefresh = false}) async {
+    final response = await remoteDataSource.listar(forceRefresh: forceRefresh);
+    return DeputadosFetchResult(
+      deputados: response.deputados,
+      payloadSizeBytes: response.payloadSizeBytes,
+    );
   }
 
   @override
