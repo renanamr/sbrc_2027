@@ -11,7 +11,17 @@ class DeputadosDataResponse {
   });
 }
 
+class DeputadoDetailsDataResponse {
+  final DeputadoDetailsModel details;
+  final int payloadSizeBytes;
+
+  DeputadoDetailsDataResponse({
+    required this.details,
+    required this.payloadSizeBytes,
+  });
+}
+
 abstract class IDeputadosDataSource {
   Future<DeputadosDataResponse> listar({bool forceRefresh = false});
-  Future<DeputadoDetailsModel> obterPorId(int id, {bool forceRefresh = false});
+  Future<DeputadoDetailsDataResponse> obterPorId(int id, {bool forceRefresh = false});
 }

@@ -1,8 +1,7 @@
-import '../entities/deputado_details.dart';
 import '../repositories/interface_deputados_repository.dart';
 
 abstract class IGetDeputadoById {
-  Future<DeputadoDetails> call(int id, {bool forceRefresh = false});
+  Future<DeputadoDetailsFetchResult> call(int id, {bool forceRefresh = false});
 }
 
 class GetDeputadoByIdImpl implements IGetDeputadoById {
@@ -11,7 +10,7 @@ class GetDeputadoByIdImpl implements IGetDeputadoById {
   GetDeputadoByIdImpl({required this.repository});
 
   @override
-  Future<DeputadoDetails> call(int id, {bool forceRefresh = false}) async {
+  Future<DeputadoDetailsFetchResult> call(int id, {bool forceRefresh = false}) async {
     return await repository.getDeputadoById(id, forceRefresh: forceRefresh);
   }
 }

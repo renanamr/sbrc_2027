@@ -42,19 +42,28 @@ class DeputadosRemoteDataSource implements IDeputadosDataSource {
   }
 
   @override
-  Future<DeputadoDetailsModel> obterPorId(int id, {bool forceRefresh = false}) async {
+  Future<DeputadoDetailsDataResponse> obterPorId(int id, {bool forceRefresh = false}) async {
     final CacheManagerService cacheManagerService =
         Modular.get<CacheManagerService>();
     final responseData = await cacheManagerService.getJson(
       '$_baseUrl/deputados/$id',
       forceRefresh: forceRefresh,
     );
+
+    final jsonStr = jsonEncode(responseData);
+    final sizeBytes = utf8.encode(jsonStr).length;
+
     final Map<String, dynamic> dataMap = responseData is Map<String, dynamic>
         ? responseData
         : Map<String, dynamic>.from(responseData as Map);
 
-    return DeputadoDetailsModel.fromMap(
+    final details = DeputadoDetailsModel.fromMap(
       dataMap['dados'] as Map<String, dynamic>,
+    );
+
+    return DeputadoDetailsDataResponse(
+      details: details,
+      payloadSizeBytes: sizeBytes,
     );
   }
 }

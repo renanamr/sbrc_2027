@@ -11,7 +11,17 @@ class DeputadosFetchResult {
   });
 }
 
+class DeputadoDetailsFetchResult {
+  final DeputadoDetails details;
+  final int payloadSizeBytes;
+
+  DeputadoDetailsFetchResult({
+    required this.details,
+    required this.payloadSizeBytes,
+  });
+}
+
 abstract class IDeputadosRepository {
   Future<DeputadosFetchResult> getDeputados({bool forceRefresh = false});
-  Future<DeputadoDetails> getDeputadoById(int id, {bool forceRefresh = false});
+  Future<DeputadoDetailsFetchResult> getDeputadoById(int id, {bool forceRefresh = false});
 }

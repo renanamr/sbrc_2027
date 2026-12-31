@@ -305,9 +305,11 @@ packages:
   flutter_secure_http_cache:
     dependency: "direct main"
     description:
-      path: "../flutter_secure_http_cache"
-      relative: true
-    source: path
+      path: "."
+      ref: "release/1.0.0"
+      resolved-ref: "2028cb2fc3991fc404fbeba2856c59a54d7837fa"
+      url: "https://github.com/renanamr/flutter-secure-http-cache"
+    source: git
     version: "1.0.0"
   flutter_test:
     dependency: "direct dev"
